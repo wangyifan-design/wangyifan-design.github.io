@@ -22,3 +22,5 @@ yarn-debug.log*
 yarn-error.log*
 
 # NOTE: public/img and public/videos ARE tracked in git so Vercel can deploy them.
+.vercel
+.env*

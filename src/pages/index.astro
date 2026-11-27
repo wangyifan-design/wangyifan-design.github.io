@@ -5,18 +5,20 @@ import DogHero from '../components/DogHero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { featuredOverrides } from '../data/featuredWork';
 
-// Build the Featured Work list by merging two sources:
+// Build the Featured Work list by merging three sources:
 //   - title + year + (optional) sort order come from each MDX
 //     frontmatter (single source of truth — edit there and it just
 //     propagates here)
 //   - static cover image + optional enhancement video come from
 //     featuredOverrides because the home tile is often different from
 //     the project page hero
+//   - bespoke Astro case studies live in standaloneProjects until they
+//     share the same content-collection schema
 //
 // Sorted newest first; ties broken by frontmatter `order` ascending.
 const overrideMap = new Map(featuredOverrides.map((o) => [o.slug, o]));
 const allProjects = await getCollection('projects');
-const homeProjects = allProjects
+const collectionProjects = allProjects
   .filter((p) => overrideMap.has(p.id))
   .map((p) => {
     const o = overrideMap.get(p.id)!;
@@ -32,13 +34,59 @@ const homeProjects = allProjects
       _yearNum: Number.isFinite(yearNum) ? yearNum : 0,
       _order: p.data.order ?? 999,
     };
-  })
+  });
+
+const standaloneProjects = [
+  {
+    slug: 'rockhood-web',
+    href: '/projects/rockhood-web/',
+    title: 'Rockhood Web',
+    year: '2025–2026',
+    cover: '/img/rockhood/rockhood-home.png',
+    alt: 'Rockhood professional workspace with guided workflows for listings, market analysis, and property research',
+    video: undefined,
+    _yearNum: 2026,
+    _order: 0,
+  },
+  {
+    slug: 'bowerbird-mobile',
+    href: '/projects/bowerbird-mobile/',
+    title: 'Bowerbird',
+    year: 2026,
+    cover: '/img/rockhood/bowerbird/work-cover.webp',
+    alt: 'Bowerbird mobile experience across conversational search, recommendations, maps, and home comparison',
+    video: undefined,
+    _yearNum: 2026,
+    _order: 1,
+  },
+  {
+    slug: 'rockhood-living',
+    href: '/projects/rockhood-living/',
+    title: 'Rockhood Living',
+    year: 2026,
+    cover: '/img/rockhood-living/site/living-hero.webp',
+    alt: 'Rockhood Living identity over a warmly lit home interior',
+    video: undefined,
+    _yearNum: 2026,
+    _order: 2,
+  },
+];
+
+const homeProjects = [...collectionProjects, ...standaloneProjects]
   .sort((a, b) => b._yearNum - a._yearNum || a._order - b._order);
 
 const projectPresentation: Record<string, { category: string; summary?: string }> = {
-  rockhood: {
-    category: 'AI Product Design · Conversational UX',
-    summary: 'A conversational real estate platform designed across desktop and mobile, launched in Washington, Arizona, and California.',
+  'rockhood-web': {
+    category: 'AI Product Design · B2B Web',
+    summary: 'An AI workspace that carries natural-language questions into editable property research, CMA reports, and client-ready deliverables.',
+  },
+  'bowerbird-mobile': {
+    category: 'AI Product Design · Consumer Mobile',
+    summary: 'An AI homebuying companion that turns natural-language intent into structured exploration and evidence-backed decisions.',
+  },
+  'rockhood-living': {
+    category: 'Brand & Community Experience',
+    summary: 'A relationship system spanning community strategy, recurring events, visual identity, and a living website beyond closing.',
   },
   livingjiagu: {
     category: 'Interactive AI · Cultural Experience',
@@ -60,7 +108,7 @@ const projectPresentation: Record<string, { category: string; summary?: string }
   redpacket: { category: 'Packaging · Typography' },
 };
 
-const selectedOrder = ['rockhood', 'livingjiagu', 'heidegger', 'patapata'];
+const selectedOrder = ['rockhood-web', 'bowerbird-mobile', 'rockhood-living', 'livingjiagu', 'heidegger', 'patapata'];
 const selectedWork = selectedOrder
   .map((slug) => homeProjects.find((project) => project.slug === slug))
   .filter((project): project is NonNullable<typeof project> => Boolean(project));
@@ -119,7 +167,7 @@ const jsonLd = `<script type="application/ld+json">${JSON.stringify({
           alt={p.alt}
           video={p.video}
           variant="selected"
-          wide={p.slug === 'rockhood' || p.slug === 'patapata'}
+          wide={p.slug === 'rockhood-web' || p.slug === 'patapata'}
           category={projectPresentation[p.slug]?.category}
           summary={projectPresentation[p.slug]?.summary}
         />

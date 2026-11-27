@@ -1,0 +1,301 @@
+---
+import RockhoodCaseShell from '../../components/RockhoodCaseShell.astro';
+import LivingWordMotion from '../../components/LivingWordMotion.astro';
+
+const meta = [
+  { label: 'Company', value: 'Rockhood.ai' },
+  { label: 'Role', value: 'Experience & Visual Designer · sole designer' },
+  { label: 'Team', value: '5-person startup · partnered with co-founders leading product and engineering' },
+  { label: 'Scope', value: 'Community strategy, event planning, web & brand design' },
+  { label: 'Status', value: 'Live community program & website' },
+  { label: 'Year', value: '2026' },
+];
+
+const evidence = [
+  {
+    label: 'Core constraint',
+    value: 'The project needed to create meaningful reasons to reconnect after closing without an existing service model, established program, or large operating team.',
+  },
+  {
+    label: 'Shipped outcome',
+    value: 'Created and launched a repeatable experience system connecting event planning, invitations, community gatherings, visual identity, and an evolving website.',
+  },
+];
+
+const chapters = [
+  { href: '#problem', label: 'Problem' },
+  { href: '#strategy', label: 'Strategy · Relationship loop' },
+  { href: '#planning', label: 'Planning · Community events' },
+  { href: '#visual', label: 'Visual · Motion and web' },
+  { href: '#outcome', label: 'Outcome' },
+];
+
+const heroImages = [
+  { src: '/img/rockhood-living/site/carousel/seattle-event-photographer-09106.webp', alt: 'Guests arriving at a Rockhood Living gathering' },
+  { src: '/img/rockhood-living/site/carousel/seattle-event-photographer-09112.webp', alt: 'Neighbors meeting through a Rockhood Living event' },
+  { src: '/img/rockhood-living/site/carousel/seattle-event-photographer-09114.webp', alt: 'Rockhood hosts welcoming community members' },
+  { src: '/img/rockhood-living/site/carousel/seattle-event-photographer-09118.webp', alt: 'Guests sharing a community experience' },
+  { src: '/img/rockhood-living/site/carousel/seattle-event-photographer-09120.webp', alt: 'A family activity at a Rockhood Living event' },
+  { src: '/img/rockhood-living/site/carousel/seattle-event-photographer-09136.webp', alt: 'Rockhood Living hosts in conversation' },
+  { src: '/img/rockhood-living/site/carousel/seattle-event-photographer-09149.webp', alt: 'Community members talking over food' },
+  { src: '/img/rockhood-living/site/carousel/seattle-event-photographer-09156.webp', alt: 'A warm moment between Rockhood Living hosts' },
+  { src: '/img/rockhood-living/site/carousel/seattle-event-photographer-09159.webp', alt: 'Guests participating in an indoor activity' },
+  { src: '/img/rockhood-living/site/carousel/seattle-event-photographer-09164.webp', alt: 'A Rockhood host introducing the community program' },
+  { src: '/img/rockhood-living/site/carousel/seattle-event-photographer-09165.webp', alt: 'Neighbors connecting during a gathering' },
+  { src: '/img/rockhood-living/site/carousel/seattle-event-photographer-09175.webp', alt: 'A guest reacting during the community event' },
+  { src: '/img/rockhood-living/site/carousel/seattle-event-photographer-09180.webp', alt: 'A candid moment from Rockhood Living' },
+];
+
+const promisePosters = [
+  { src: '/img/rockhood-living/sketch-walk.jpg', alt: 'Autumn Sketch Walk poster' },
+  { src: '/img/rockhood-living/site/events/mid-autumn-poster.webp', alt: 'Mid-Autumn gathering poster' },
+  { src: '/img/rockhood-living/site/events/hypnosis-workshop-poster.webp', alt: 'Immersive relaxation workshop poster' },
+  { src: '/img/rockhood-living/site/events/family-floral-workshop-poster.webp', alt: 'Family floral cake workshop poster' },
+];
+
+const promiseWheels = [0, 1].map((wheel) =>
+  Array.from({ length: 18 }, (_, index) => ({
+    ...promisePosters[(index + wheel * 2) % promisePosters.length],
+    angle: index * 20,
+  }))
+);
+
+const nextLinks = [
+  {
+    href: '/projects/rockhood-web/',
+    label: 'AI product →',
+    title: 'Rockhood Web — a workspace for real estate professionals',
+  },
+  {
+    href: '/projects/bowerbird-mobile/',
+    label: 'Consumer product →',
+    title: 'Bowerbird Mobile — an AI homebuying companion',
+  },
+];
+---
+
+<RockhoodCaseShell
+  variant="living"
+  title="Rockhood Living"
+  subtitle="Designing a relationship that continues after closing."
+  description="A brand and community experience case study about extending Rockhood's customer relationship through recurring events, a living website, and a recognizable visual system."
+  eyebrow="Brand & Community Experience"
+  hero="/img/rockhood-living/site/living-hero.webp"
+  heroAlt="Rockhood Living brand hero showing a warmly lit home and the values warm, thoughtful, and always there"
+  meta={meta}
+  overview="Rockhood Living extends a real estate relationship beyond a single transaction. I shaped recurring touchpoints—useful content, invitations, events, and a living website—so the brand could remain relevant after closing."
+  evidence={evidence}
+  chapters={chapters}
+  sideNavigation
+  nextLinks={nextLinks}
+>
+  <section class="rh-section rh-living-problem" id="problem">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">Problem</p>
+        <div class="rh-section-heading__copy">
+          <h2>Closing ended the transaction—and often the relationship.</h2>
+          <p>
+            The original customer journey was optimized for finding and closing a home. After the keys changed hands,
+            there was no designed reason for clients and the real estate team to stay connected.
+          </p>
+        </div>
+      </div>
+
+      <div class="rh-living-gap" data-rh-reveal aria-label="Customer relationship ending after closing">
+        <div class="rh-living-gap__step"><span>01</span><strong>Search</strong></div>
+        <div class="rh-living-gap__step"><span>02</span><strong>Offer</strong></div>
+        <div class="rh-living-gap__step"><span>03</span><strong>Closing</strong></div>
+        <div class="rh-living-gap__break"><span>Relationship gap</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-section rh-section--soft rh-living-strategy" id="strategy">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">Strategy</p>
+        <div class="rh-section-heading__copy">
+          <h2>Design the next reason to reconnect.</h2>
+          <p>
+            Living reframed closing as the beginning of an ongoing relationship. Each touchpoint needed to create value
+            on its own while naturally leading to the next invitation, conversation, or shared experience.
+          </p>
+        </div>
+      </div>
+
+      <div class="rh-living-loop" data-rh-reveal aria-label="Rockhood Living relationship loop">
+        <article>
+          <span>01</span>
+          <h3>Useful knowledge</h3>
+          <p>Give homeowners a practical reason to return.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>A timely invitation</h3>
+          <p>Turn information into a low-pressure reason to meet.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>A shared experience</h3>
+          <p>Create something people want to join and remember.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>The next connection</h3>
+          <p>Use follow-up and shared memories to keep the loop alive.</p>
+        </article>
+      </div>
+
+      <div class="rh-living-pillars" data-rh-reveal aria-label="Rockhood Living community program">
+        <article>
+          <img src="/img/rockhood-living/community.jpg" alt="Rockhood Living community gathering" loading="lazy" />
+          <div><h3>Get together.</h3><p>Seasonal gatherings turn familiar names into familiar faces.</p></div>
+        </article>
+        <article>
+          <img src="/img/rockhood-living/site/pillars/learn.webp" alt="A shared space for a Rockhood Living event" loading="lazy" />
+          <div><h3>Learn from each other.</h3><p>Practical conversations make the community useful between transactions.</p></div>
+        </article>
+        <article>
+          <img src="/img/rockhood-living/site/carousel/seattle-event-photographer-09156.webp" alt="Rockhood Living hosts meeting community members" loading="lazy" />
+          <div><h3>Keep the conversation going.</h3><p>Everyday contact carries the relationship from one event to the next.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-section rh-living-planning" id="planning">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">Experience planning</p>
+        <div class="rh-section-heading__copy">
+          <h2>Events became relationship infrastructure.</h2>
+          <p>
+            The goal was not simply to host an event. The format, invitation, participation, and follow-up were planned
+            together so each gathering could strengthen the community and open the door to the next contact.
+          </p>
+        </div>
+      </div>
+
+      <div class="rh-living-event-case" data-rh-reveal>
+        <div class="rh-living-event-case__plan">
+          <p class="rh-eyebrow">From contact to continuity</p>
+          <h3>Autumn Sketch Walk · one event designed for shared participation across generations</h3>
+          <ol>
+            <li><span>Listen</span><p>Choose a theme that feels useful and natural to the community.</p></li>
+            <li><span>Invite</span><p>Make the invitation warm, specific, and easy to say yes to.</p></li>
+            <li><span>Participate</span><p>Give people something to do together—not just a room to stand in.</p></li>
+            <li><span>Continue</span><p>Turn photos, artwork, and follow-up into the next reason to reconnect.</p></li>
+          </ol>
+        </div>
+
+        <div class="rh-living-event-case__artifacts" aria-label="Autumn Sketch Walk visual system and outcomes">
+          <figure><img src="/img/rockhood-living/sketch-child.jpg" alt="Children participating in a Rockhood Living Autumn Sketch Walk" loading="lazy" /></figure>
+          <figure><img src="/img/rockhood-living/sketch-walk.jpg" alt="Autumn Sketch Walk campaign poster" loading="lazy" /></figure>
+          <figure><img src="/img/rockhood-living/sketch-art.jpg" alt="Artwork created during the sketch walk" loading="lazy" /></figure>
+          <figure><img src="/img/rockhood-living/site/events/sketch-art-02.webp" alt="A child showing artwork from the sketch walk" loading="lazy" /></figure>
+        </div>
+
+        <div class="rh-living-event-case__repeat">
+          <div>
+            <p class="rh-eyebrow">A repeatable program</p>
+            <h3>Different formats, the same relationship rhythm.</h3>
+          </div>
+          <p>Seasonal themes could change—from a family sketch walk to a Mid-Autumn gathering—while the invitation, shared activity, and follow-up remained recognizable.</p>
+          <div class="rh-living-event-case__repeat-gallery" aria-label="Examples of Rockhood Living event formats">
+            <figure>
+              <img src="/img/rockhood-living/site/events/mid-autumn-poster.webp" alt="Rockhood Living Mid-Autumn gathering poster" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="/img/rockhood-living/site/events/hypnosis-workshop-poster.webp" alt="Rockhood Living immersive relaxation workshop poster" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="/img/rockhood-living/site/events/family-floral-workshop-poster.webp" alt="Rockhood Living family floral cake workshop poster" loading="lazy" />
+            </figure>
+            <p class="rh-living-event-case__repeat-caption">Event posters</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-section rh-section--soft rh-living-visual" id="visual">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">Visual expression</p>
+        <div class="rh-section-heading__copy">
+          <h2>The website needed to feel alive between events.</h2>
+          <p>Three motion principles bring the community, identity, and brand promise to life.</p>
+        </div>
+      </div>
+
+      <div class="rh-living-motion-studies">
+        <article class="rh-living-motion-study rh-living-motion-study--carousel" data-rh-reveal>
+          <div class="rh-living-motion-frame rh-living-motion-frame--carousel">
+            <p class="rh-living-carousel-tagline">
+              <span>Buy a home once,</span>
+              <span>friends for life.</span>
+            </p>
+            <div class="rh-living-carousel rh-living-motion-stage" aria-label="Three-dimensional rotating community event gallery">
+              <div class="rh-living-carousel__track">
+                {heroImages.map((image, index) => (
+                  <figure
+                    class="rh-living-carousel__card"
+                    style={`--rh-ring-index:${index};--rh-ring-count:${heroImages.length}`}
+                  >
+                    <img src={image.src} alt={image.alt} loading="lazy" />
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+          <p class="rh-living-motion-study__caption">People become the first impression.</p>
+        </article>
+
+        <article class="rh-living-motion-study rh-living-motion-study--word" data-rh-reveal>
+          <div class="rh-living-motion-frame rh-living-motion-frame--word">
+            <LivingWordMotion />
+          </div>
+          <p class="rh-living-motion-study__caption">Living behaves like a verb.</p>
+        </article>
+
+        <article class="rh-living-motion-study rh-living-motion-study--promise" data-rh-reveal>
+          <div class="rh-living-motion-frame rh-living-motion-frame--promise">
+            <div class="rh-living-promise-motion rh-living-motion-stage" aria-label="Event posters rotating around the Rockhood Living promise">
+              {promiseWheels.map((cards, wheel) => (
+                <div class:list={['rh-living-promise-wheel', wheel === 0 ? 'rh-living-promise-wheel--first' : 'rh-living-promise-wheel--second']} aria-hidden="true">
+                  {cards.map((card) => (
+                    <figure class="rh-living-promise-wheel__card" style={`--rh-promise-angle:${card.angle}deg`}>
+                      <img src={card.src} alt="" loading="lazy" />
+                    </figure>
+                  ))}
+                </div>
+              ))}
+              <p class="rh-living-promise-motion__message">
+                <span>Your home is here.</span>
+                <span>So are we.</span>
+              </p>
+            </div>
+          </div>
+          <p class="rh-living-motion-study__caption">A promise designed to stay present.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-living-outcome" id="outcome">
+    <div class="rh-living-outcome__inner" data-rh-reveal>
+      <div class="rh-living-outcome__copy">
+        <p class="rh-eyebrow">Outcome</p>
+        <h2>The result was a relationship system, not a campaign.</h2>
+        <p>
+          Planning gave the relationship a repeatable rhythm; visual design made that rhythm recognizable. Events, content,
+          and the website now work as connected touchpoints that give Rockhood a meaningful role after closing.
+        </p>
+      </div>
+      <figure>
+        <img src="/img/rockhood-living/site/pillars/connect.webp" alt="Rockhood Living hosts and community members together" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+</RockhoodCaseShell>

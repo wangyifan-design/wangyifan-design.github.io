@@ -130,6 +130,35 @@
 .theme-toggle:active { transform: scale(0.94); }
 .theme-toggle svg { width: 18px; height: 18px; display: block; }
 
+.case-language-toggle {
+  min-width: 2.7rem;
+  height: 2rem;
+  display: inline-grid;
+  padding: 0 0.55rem;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.case-language-toggle:hover,
+.case-language-toggle:focus-visible {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  outline: none;
+}
+
+.case-language-toggle:active {
+  transform: scale(0.96);
+}
+
 .theme-toggle .icon-sun  { display: none; }
 .theme-toggle .icon-moon { display: block; }
 [data-theme="dark"] .theme-toggle .icon-sun  { display: block; }

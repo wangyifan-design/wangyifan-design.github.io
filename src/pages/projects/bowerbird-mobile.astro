@@ -1,0 +1,356 @@
+---
+import RockhoodCaseShell from '../../components/RockhoodCaseShell.astro';
+
+const meta = [
+  { label: 'Company', value: 'Rockhood.ai' },
+  { label: 'Product', value: 'Bowerbird' },
+  { label: 'Role', value: 'Product & Visual Designer · sole designer' },
+  { label: 'Team', value: '5-person startup · partnered with co-founders leading product and engineering' },
+  { label: 'Scope', value: 'Product strategy, UX/UI, brand identity, visual direction' },
+  { label: 'Platform', value: 'Mobile' },
+  { label: 'Status', value: 'Live · early-stage product' },
+  { label: 'Year', value: '2026' },
+];
+
+const evidence = [
+  {
+    label: 'Core constraint',
+    value: 'There was no established model for turning evolving lifestyle preferences into an AI-assisted home search that buyers could still inspect, compare, and control.',
+  },
+  {
+    label: 'Shipped outcome',
+    value: 'Designed and shipped the complete mobile experience, combining conversational intent with structured maps, property details, comparisons, and recommendation evidence.',
+  },
+];
+
+const chapters = [
+  { href: '#brand', label: 'Brand' },
+  { href: '#context', label: 'Context' },
+  { href: '#decision-1', label: '01 · Hybrid UI' },
+  { href: '#decision-2', label: '02 · Evidence' },
+  { href: '#supporting-experiences', label: 'Supporting experience' },
+  { href: '#summary', label: 'Summary' },
+];
+
+const heroImages = [
+  {
+    src: '/img/rockhood/bowerbird/Home-NewChat.png',
+    alt: 'Bowerbird home screen with recommendations, chat entry, and Bowie Profile',
+  },
+  {
+    src: '/img/rockhood/bowerbird/evidence-head-to-head.png',
+    alt: 'Bowerbird Head-to-Head comparison between two homes',
+  },
+  {
+    src: '/img/rockhood/bowerbird/evidence-deep-dive.png',
+    alt: 'Bowerbird Deep Dive analysis for a home',
+  },
+  {
+    src: '/img/rockhood/bowerbird/Medium.png',
+    alt: 'Bowerbird map with a conversational search panel',
+  },
+  {
+    src: '/img/rockhood/bowerbird/Large.png',
+    alt: 'Bowerbird conversational recommendation with a map shortcut',
+  },
+  {
+    src: '/img/rockhood/bowerbird/DetailPage.png',
+    alt: 'Bowerbird structured property detail page',
+  },
+];
+
+const nextLinks = [
+  {
+    href: '/projects/rockhood-web/',
+    label: '← Professional product',
+    title: 'Rockhood Web — an AI workspace for real estate professionals',
+  },
+  {
+    href: '/projects/rockhood-living/',
+    label: 'Next case study →',
+    title: 'Rockhood Living — community beyond closing',
+  },
+];
+---
+
+<RockhoodCaseShell
+  variant="mobile"
+  title="Bowerbird"
+  subtitle="An AI homebuying companion for buyers."
+  description="A mobile product design case study about exploratory search, preference formation, and evidence-backed home recommendations."
+  eyebrow="AI Product Design · Consumer Mobile"
+  hero="/img/rockhood/bowerbird/Home-NewChat.png"
+  heroAlt="Bowerbird mobile experience across recommendations, conversational search, home analysis, and comparison"
+  heroImages={heroImages}
+  meta={meta}
+  overview="Bowerbird began with a simple tension: buyers could describe the life they wanted, but not always translate it into filters. I designed a search experience where conversation surfaces intent, structured views keep it legible, and evidence helps buyers explain a final choice."
+  evidence={evidence}
+  chapters={chapters}
+  nextLinks={nextLinks}
+>
+  <section class="rh-section rh-brand-section" id="brand">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">Brand foundation</p>
+        <div class="rh-section-heading__copy">
+          <h2>The story began with the bowerbird.</h2>
+          <p>
+            Known for collecting and arranging objects around its bower, the bird offered a metaphor for home search:
+            bringing scattered possibilities together until a place begins to feel like your own.
+          </p>
+        </div>
+      </div>
+
+      <div class="rh-brand-story" data-rh-reveal>
+        <figure class="rh-brand-story__photo">
+          <img
+            src="/img/rockhood/bowerbird/brand-bowerbird.png"
+            alt="A satin bowerbird arranging blue objects beside its bower"
+          />
+        </figure>
+
+        <div class="rh-brand-story__identity">
+          <div class="rh-brand-lockup" aria-label="Bowerbird logo">
+            <div class="rh-brand-lockup__mark">
+              <img src="/img/rockhood/bowerbird/brand-mark.svg" alt="" />
+            </div>
+            <span>bowerbird</span>
+          </div>
+          <div class="rh-brand-story__copy">
+            <p>
+              I reduced the bird to a simple mark and used <strong>#095BD9</strong> as the brand’s only accent.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-section" id="context">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">The search problem</p>
+        <div class="rh-section-heading__copy">
+          <h2>Buyers know the life they want before they know the filters.</h2>
+          <p>
+            “A quiet place with room to grow” cannot be expressed cleanly through price, beds, and distance. The
+            experience starts with intent, then turns it into criteria the buyer can inspect and revise.
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="rh-search-comparison"
+        data-rh-reveal
+        aria-label="Three approaches to beginning a home search"
+      >
+        <article class="rh-search-comparison__item">
+          <div class="rh-search-comparison__copy">
+            <h3>Traditional filters</h3>
+            <p>Precise, but require buyers to know the criteria upfront.</p>
+          </div>
+          <div class="rh-search-comparison__visual rh-search-comparison__visual--single">
+            <img
+              src="/img/rockhood/bowerbird/context-filters.png"
+              alt="A traditional home-search filter panel for price, beds, home type, and features"
+            />
+          </div>
+        </article>
+
+        <article class="rh-search-comparison__item">
+          <div class="rh-search-comparison__copy">
+            <h3>General-purpose AI</h3>
+            <p>Understands intent, but leaves the buyer to translate advice into a search.</p>
+          </div>
+          <div class="rh-search-comparison__visual rh-search-comparison__visual--single">
+            <img
+              src="/img/rockhood/bowerbird/context-general-ai.png"
+              alt="A general-purpose AI returning a text list of suggested neighborhoods"
+            />
+          </div>
+        </article>
+
+        <article class="rh-search-comparison__item rh-search-comparison__item--bowerbird">
+          <div class="rh-search-comparison__copy">
+            <h3>Bowerbird</h3>
+            <p>Turns intent into an editable search that evolves with real homes and tradeoffs.</p>
+          </div>
+          <div class="rh-search-comparison__visual rh-search-comparison__visual--bowerbird">
+            <img
+              class="rh-search-comparison__chat"
+              src="/img/rockhood/bowerbird/context-bowerbird-chat.png"
+              alt="Bowerbird turning buyer intent into a listing recommendation"
+            />
+            <img
+              class="rh-search-comparison__map"
+              src="/img/rockhood/bowerbird/context-bowerbird-map.png"
+              alt="Bowerbird keeping recommendations within the live map search context"
+            />
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="rh-section rh-section--soft" id="decision-1">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">Design judgment 01</p>
+        <div class="rh-section-heading__copy">
+          <h2>Conversation discovers intent; structure keeps it usable.</h2>
+          <p>
+            Rather than letting chat replace the app, I layered it over the map and carried its results into property
+            details. Buyers can ask, explore, and inspect without losing where they are.
+          </p>
+        </div>
+      </div>
+
+      <div class="rh-phone-sequence" data-rh-reveal aria-label="Bowerbird hybrid interface sequence">
+        <figure class="rh-phone-sequence__item">
+          <div class="rh-phone-sequence__label"><span>01</span> Map</div>
+          <img src="/img/rockhood/bowerbird/Small.png" alt="Map as the stable search context" />
+          <figcaption>Keep location visible</figcaption>
+        </figure>
+        <figure class="rh-phone-sequence__item">
+          <div class="rh-phone-sequence__label"><span>02</span> Ask</div>
+          <img src="/img/rockhood/bowerbird/Medium.png" alt="Conversation opening over the map" />
+          <figcaption>Open conversation in place</figcaption>
+        </figure>
+        <figure class="rh-phone-sequence__item">
+          <div class="rh-phone-sequence__label"><span>03</span> Explore</div>
+          <img src="/img/rockhood/bowerbird/Large.png" alt="Expanded conversation with a recommendation card" />
+          <figcaption>Expand only when needed</figcaption>
+        </figure>
+        <figure class="rh-phone-sequence__item">
+          <div class="rh-phone-sequence__label"><span>04</span> Inspect</div>
+          <img src="/img/rockhood/bowerbird/DetailPage.png" alt="Structured home detail page" />
+          <figcaption>Return to stable detail</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-section rh-section--dark" id="decision-2">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">Design judgment 02</p>
+        <div class="rh-section-heading__copy">
+          <h2>The next question is not “what matches?” but “why?”</h2>
+          <p>
+            Recommendations become useful only when buyers can see the evidence. Property Detail anchors the facts,
+            Deep Dive explains one home, Head-to-Head exposes a pairwise tradeoff, and Showdown reveals the strongest
+            option across priorities.
+          </p>
+        </div>
+      </div>
+
+      <div class="rh-evidence-gallery" data-rh-reveal>
+        <figure>
+          <div class="rh-evidence-gallery__label">Property Detail</div>
+          <img
+            src="/img/rockhood/bowerbird/evidence-detail.png"
+            alt="A structured property detail page that anchors price, features, and home context"
+          />
+        </figure>
+        <figure>
+          <div class="rh-evidence-gallery__label">Deep Dive</div>
+          <img
+            src="/img/rockhood/bowerbird/evidence-deep-dive.png"
+            alt="A detailed pros and cons analysis of one home"
+          />
+        </figure>
+        <figure>
+          <div class="rh-evidence-gallery__label">Head-to-Head</div>
+          <img
+            src="/img/rockhood/bowerbird/evidence-head-to-head.png"
+            alt="A direct feature-by-feature comparison of two homes"
+          />
+        </figure>
+        <figure>
+          <div class="rh-evidence-gallery__label">Showdown</div>
+          <img
+            src="/img/rockhood/bowerbird/evidence-showdown.png"
+            alt="Five homes ranked across the buyer's priorities"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-section rh-supporting-duo-section" id="supporting-experiences">
+    <div class="rh-section__inner">
+      <div class="rh-supporting-duo">
+        <article class="rh-supporting-card" id="bowie-profile" data-rh-reveal>
+          <div class="rh-supporting-card__copy">
+            <p class="rh-eyebrow">Supporting experience · 01</p>
+            <h2>A playful quiz made the first step easier.</h2>
+            <p>
+              Bowie Profile turns a short visual quiz into a shareable homebuying archetype. It is an optional entry
+              point—not the preference model behind search.
+            </p>
+          </div>
+          <div class="rh-supporting-card__stage rh-supporting-card__stage--quiz">
+            <div class="rh-quiz-loop">
+              <img
+                src="/img/rockhood/bowerbird/bowie-profile-long.png"
+                alt="The long Nester Bowie Profile, moving through its summary, priorities, and home style"
+              />
+            </div>
+          </div>
+        </article>
+
+        <article class="rh-supporting-card" id="visual-system" data-rh-reveal>
+          <div class="rh-supporting-card__copy">
+            <p class="rh-eyebrow">Supporting experience · 02</p>
+            <h2>One interface, two viewing modes.</h2>
+            <p>The same hierarchy carries across light and dark themes, adapting to the buyer’s viewing context.</p>
+          </div>
+          <div class="rh-supporting-card__stage rh-supporting-card__stage--mode">
+            <div class="rh-mode-loop" aria-label="Price Landscape interface alternating between light and dark mode">
+              <div class="rh-mode-loop__status" aria-hidden="true">
+                <span class="rh-mode-loop__status-item rh-mode-loop__status-item--light">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3.5"></circle>
+                    <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path>
+                  </svg>
+                  Light
+                </span>
+                <span class="rh-mode-loop__status-item rh-mode-loop__status-item--dark">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.3 8.3 0 1 0 11.2 11.2Z"></path>
+                  </svg>
+                  Dark
+                </span>
+              </div>
+              <img
+                class="rh-mode-loop__image rh-mode-loop__image--light"
+                src="/img/rockhood/bowerbird/mode-light.png"
+                alt="Price Landscape interface in light mode"
+              />
+              <img
+                class="rh-mode-loop__image rh-mode-loop__image--dark"
+                src="/img/rockhood/bowerbird/mode-dark.png"
+                alt="Price Landscape interface in dark mode"
+              />
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="rh-section rh-case-summary-section" id="summary">
+    <div class="rh-section__inner">
+      <div class="rh-case-summary" data-rh-reveal>
+        <p class="rh-eyebrow">Design takeaway</p>
+        <p class="rh-case-summary__statement">
+          Unlike a general-purpose AI assistant, Bowerbird carries buyer preferences, live listing context, and
+          decision evidence forward. Its two-layer model lets unstructured conversation surface intent while
+          structured maps, details, and comparisons keep the search stable, inspectable, and easy to resume.
+        </p>
+      </div>
+    </div>
+  </section>
+</RockhoodCaseShell>

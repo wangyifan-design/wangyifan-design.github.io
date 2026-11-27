@@ -15,17 +15,46 @@
   },
   {
     "id": "rockhood",
-    "title": "Rockhood Conversational UI",
-    "description": "Conversational real-estate assistant crafted at Rockhood.ai.",
+    "title": "Rockhood Web",
+    "description": "AI workspace for real-estate professionals, from property research to client-ready reports.",
     "keywords": [
       "rockhood",
       "rockhood.ai",
       "rockhood ai",
+      "rockhood web",
       "real estate assistant"
     ],
-    "image": "/img/rockhood/Snapshot.png",
-    "alt": "Screens from the Rockhood conversational design project.",
-    "url": "/projects/rockhood/"
+    "image": "/img/rockhood/rockhood-home.png",
+    "alt": "Rockhood professional workspace and guided workflows.",
+    "url": "/projects/rockhood-web/"
+  },
+  {
+    "id": "bowerbird",
+    "title": "Bowerbird",
+    "description": "AI homebuying companion for exploratory search and evidence-backed decisions.",
+    "keywords": [
+      "bowerbird",
+      "homebuying",
+      "home search",
+      "mobile product"
+    ],
+    "image": "/img/rockhood/bowerbird/work-cover.webp",
+    "alt": "Bowerbird mobile search, recommendation, and comparison experiences.",
+    "url": "/projects/bowerbird-mobile/"
+  },
+  {
+    "id": "rockhood-living",
+    "title": "Rockhood Living",
+    "description": "Brand and community experience designed to continue the relationship after closing.",
+    "keywords": [
+      "rockhood living",
+      "community",
+      "events",
+      "brand experience"
+    ],
+    "image": "/img/rockhood-living/site/living-hero.webp",
+    "alt": "Rockhood Living identity and warm home interior.",
+    "url": "/projects/rockhood-living/"
   },
   {
     "id": "living-jiagu",

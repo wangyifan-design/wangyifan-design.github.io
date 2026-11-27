@@ -29,7 +29,6 @@ export interface FeaturedOverride {
 }
 
 export const featuredOverrides: FeaturedOverride[] = [
-  { slug: 'rockhood',    cover: '/img/project-1.png',         alt: 'Rockhood.ai project cover' },
   { slug: 'book-design', cover: '/img/book-design/cover.jpg', alt: 'The Central Asian Cookbook project cover' },
   {
     slug: 'heidegger',

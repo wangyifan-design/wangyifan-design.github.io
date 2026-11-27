@@ -1,0 +1,351 @@
+---
+import RockhoodCaseShell from '../../components/RockhoodCaseShell.astro';
+
+const meta = [
+  { label: 'Company', value: 'Rockhood.ai' },
+  { label: 'Role', value: 'Product & Visual Designer · sole designer' },
+  { label: 'Team', value: '5-person startup · partnered with co-founders leading product and engineering' },
+  { label: 'Scope', value: 'Product strategy, UX/UI, information architecture, visual direction' },
+  { label: 'Platform', value: 'Desktop web' },
+  { label: 'Status', value: 'Live · early-stage product' },
+  { label: 'Year', value: '2025–2026' },
+];
+
+const evidence = [
+  {
+    label: 'Core constraint',
+    value: 'AI-native real estate workflows had few established interaction patterns or reference products. The design needed to make automation useful while keeping professional judgment, evidence, and manual control visible.',
+  },
+  {
+    label: 'Shipped outcome',
+    value: 'Designed and shipped the end-to-end web experience, establishing a shared interaction system across property search, CMA analysis, Property Briefs, maps, and client-ready reports.',
+  },
+];
+
+const chapters: Array<{
+  href: string;
+  label: string;
+  group: 'product' | 'judgment' | 'outcome';
+}> = [
+  { href: '#system', label: 'Problem', group: 'product' },
+  { href: '#entry', label: 'Product · Guided entry', group: 'product' },
+  { href: '#cma', label: 'Product · CMA workflow', group: 'product' },
+  { href: '#property-brief', label: 'Product · Property Brief', group: 'product' },
+  { href: '#decision-1', label: 'Design judgment 01 · Hybrid interface', group: 'judgment' },
+  { href: '#decision-2', label: 'Design judgment 02 · Exploration modes', group: 'judgment' },
+  { href: '#outcome', label: 'Outcome', group: 'outcome' },
+];
+
+const nextLinks = [
+  {
+    href: '/projects/bowerbird-mobile/',
+    label: 'Next case study →',
+    title: 'Bowerbird Mobile — an AI homebuying companion',
+  },
+  {
+    href: '/projects/rockhood-living/',
+    label: 'Brand extension →',
+    title: 'Rockhood Living — community beyond closing',
+  },
+];
+---
+
+<RockhoodCaseShell
+  variant="web"
+  title="Rockhood Web"
+  subtitle="An AI workspace for real estate professionals."
+  description="A product design case study about integrating conversational AI with structured real estate workflows."
+  eyebrow="AI Product Design · B2B"
+  hero="/img/rockhood/rockhood-entry-guidance.png"
+  heroAlt="Rockhood workspace home with preset professional workflows and suggested questions"
+  meta={meta}
+  overview="Rockhood brings property research, market analysis, client context, and AI-assisted workflows into one professional workspace. Unlike a general-purpose AI assistant, it carries each question into editable property views, map context, reports, and transaction documents."
+  evidence={evidence}
+  chapters={chapters}
+  sideNavigation
+  nextLinks={nextLinks}
+>
+  <section class="rh-section" id="system">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">The system problem</p>
+        <div class="rh-section-heading__copy">
+          <h2>A general-purpose model can answer. This product carries the work forward.</h2>
+          <p>
+            A property question can become a search, a market comparison, a client-ready report, or a transaction task.
+            The interface lets agents begin in natural language while keeping the underlying work visible and editable.
+          </p>
+        </div>
+      </div>
+
+      <div class="rh-judgment-grid" data-rh-reveal>
+        <div class="rh-judgment-card">
+          <span class="rh-judgment-card__label">Input</span>
+          <h3>Natural language</h3>
+          <p>Users can begin with the question they already have, even when it is broad or incomplete.</p>
+        </div>
+        <div class="rh-judgment-card">
+          <span class="rh-judgment-card__label">Working context</span>
+          <h3>Property, market, and client data</h3>
+          <p>Listings, maps, comparables, and client history remain visible as first-class objects.</p>
+        </div>
+        <div class="rh-judgment-card">
+          <span class="rh-judgment-card__label">Deliverable</span>
+          <h3>Reports and transaction documents</h3>
+          <p>The conversation ends in work the agent can review, edit, share, and use.</p>
+        </div>
+      </div>
+
+      <figure class="rh-diagram-card" data-rh-reveal>
+        <div class="rh-diagram-card__visual">
+          <img src="/img/rockhood/Platform Architecture.webp" alt="Rockhood platform architecture connecting professional users, product interfaces, AI capabilities, and real estate data" />
+        </div>
+        <figcaption>One system connects user intent, real estate data, AI capabilities, and the professional interfaces where work continues.</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <section class="rh-section rh-section--soft" id="entry">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">Guided entry</p>
+        <div class="rh-section-heading__copy">
+          <h2>AI needs visible ways in.</h2>
+          <p>
+            A blank prompt asks users to invent both the question and the workflow. Rockhood places common jobs and
+            suggested questions on the home screen, helping new users begin while giving experienced agents a faster path.
+          </p>
+        </div>
+      </div>
+
+      <figure class="rh-entry-focus" data-rh-reveal>
+        <div class="rh-entry-focus__viewport rh-entry-focus__viewport--complete">
+          <img src="/img/rockhood/rockhood-entry-guidance-complete.png" alt="Complete Rockhood home canvas with preset professional workflows, task cards, suggested prompts, and the AI input" />
+        </div>
+        <figcaption>Preset workflows make the product legible before a user learns how to prompt it.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="rh-section" id="cma">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">Professional workflow · CMA</p>
+        <div class="rh-section-heading__copy">
+          <h2>AI builds the first CMA. The agent shapes the final one.</h2>
+          <p>
+            Instead of selecting and adjusting every comparable by hand, the system proposes the comps, accounts for
+            property differences, and produces an initial valuation. The agent can then review the evidence on the map,
+            add or remove comps, revise the adjustments, and generate the final report.
+          </p>
+        </div>
+      </div>
+
+      <figure class="rh-flat-figure" data-rh-reveal>
+        <img src="/img/rockhood/rockhood-cma-select-comps.png" alt="CMA workspace where an agent can add or remove comparable properties before generating a report" />
+        <figcaption>Selected comparables remain visible, spatial, and editable until the agent generates the CMA.</figcaption>
+      </figure>
+
+      <div class="rh-report-showcase rh-report-showcase--scroll" data-report-sync data-rh-reveal>
+        <figure class="rh-report-showcase__preview rh-report-showcase__preview--document">
+          <div class="rh-document-preview rh-document-preview--full-report">
+            <img src="/img/rockhood/rockhood-cma-report-figma.png" alt="Generated comparative market analysis report with comps, analysis, and suggested price" />
+          </div>
+          <figcaption>Full CMA report · scroll to inspect the complete analysis</figcaption>
+        </figure>
+        <aside class="rh-report-showcase__copy rh-report-showcase__copy--sticky">
+          <p class="rh-eyebrow">From analysis to deliverable</p>
+          <h3>Making complex analysis clear.</h3>
+          <p>Maps, charts, comparison tables, and a clear visual hierarchy make a complex valuation process easier to follow.</p>
+          <ol class="rh-report-steps" aria-label="CMA report sections">
+            <li class="rh-report-step is-active" data-report-step data-report-start="0" aria-current="step">
+              <span class="rh-report-step__copy">
+                <strong>Comparable map and listing evidence</strong>
+                <small>Map, comps, and key listing facts.</small>
+              </span>
+            </li>
+            <li class="rh-report-step" data-report-step data-report-start="0.21">
+              <span class="rh-report-step__copy">
+                <strong>Price and market analysis</strong>
+                <small>Charts reveal the broader market pattern.</small>
+              </span>
+            </li>
+            <li class="rh-report-step" data-report-step data-report-start="0.39">
+              <span class="rh-report-step__copy">
+                <strong>Side-by-side comparison tables</strong>
+                <small>Adjustments explain valuation differences.</small>
+              </span>
+            </li>
+            <li class="rh-report-step" data-report-step data-report-start="0.71">
+              <span class="rh-report-step__copy">
+                <strong>Suggested range with supporting rationale</strong>
+                <small>A supported price range closes the analysis.</small>
+              </span>
+            </li>
+            <li class="rh-report-step" data-report-step data-report-start="0.82">
+              <span class="rh-report-step__copy">
+                <strong>Agent profile and contact</strong>
+                <small>Agent context builds trust and invites contact.</small>
+              </span>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-section rh-section--soft" id="property-brief">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">Professional workflow · Property Brief</p>
+        <div class="rh-section-heading__copy">
+          <h2>A Property Brief begins from the home being evaluated.</h2>
+          <p>
+            Unlike CMA, this workflow starts inside a property detail page. The agent orders a brief, follows the system
+            as it gathers documents and flags gaps, then receives a structured review for the offer decision.
+          </p>
+        </div>
+      </div>
+
+      <div class="rh-workflow-story">
+        <figure class="rh-brief-sequence" data-brief-sequence data-rh-reveal>
+          <div class="rh-brief-sequence__steps">
+            <div class="rh-workflow-step__copy rh-brief-sequence__step rh-brief-sequence__step--entry">
+              <h3>Order the brief from the property detail.</h3>
+            </div>
+            <div class="rh-workflow-step__copy rh-brief-sequence__step rh-brief-sequence__step--process">
+              <h3>Make the document work visible.</h3>
+            </div>
+            <div class="rh-workflow-step__copy rh-brief-sequence__step rh-brief-sequence__step--complete">
+              <h3>Turn gathered evidence into a usable report.</h3>
+            </div>
+          </div>
+
+          <div class="rh-brief-sequence__stage">
+            <div class="rh-brief-sequence__screen rh-brief-sequence__screen--entry">
+              <img src="/img/rockhood/rockhood-property-detail-entry.png?v=20595-23543" alt="Property detail page with an Order Brief action in the upper right" />
+              <span class="rh-brief-sequence__focus" aria-hidden="true"></span>
+              <span class="rh-brief-sequence__cursor" aria-hidden="true">
+                <svg viewBox="0 0 32 40" role="presentation">
+                  <path d="M3 2.5v27l7.4-6.4 5.1 12.2 5.5-2.4-5.1-11.8H26L3 2.5Z" />
+                </svg>
+              </span>
+              <span class="rh-brief-sequence__click" aria-hidden="true"></span>
+            </div>
+            <div class="rh-brief-sequence__screen rh-brief-sequence__screen--process">
+              <img src="/img/rockhood/rockhood-property-brief-process.png?v=20595-26398" alt="Property Brief generation progress showing gathered and pending source documents" />
+            </div>
+            <div class="rh-brief-sequence__screen rh-brief-sequence__screen--complete">
+              <img src="/img/rockhood/rockhood-property-brief-complete.png?v=20595-25455" alt="Completed Property Brief workspace with risk summary, source documents, and a downloadable report" />
+            </div>
+          </div>
+        </figure>
+
+        <div class="rh-property-report rh-property-report--collage" data-rh-reveal>
+          <div class="rh-property-report__copy">
+            <p class="rh-eyebrow">04 · Support the offer decision</p>
+            <h3>A report organized around what matters next.</h3>
+            <p>The Property Brief acts like a doctor for the home: it diagnoses the property and surfaces potential symptoms and risks. It then organizes open questions, inspection priorities, market evidence, and next actions so agents, buyers, and sellers can understand the property and decide what to do next.</p>
+          </div>
+
+          <figure class="rh-report-collage" aria-label="Three sections of the completed Property Brief report">
+            <div class="rh-report-collage__panel rh-report-collage__panel--top">
+              <img src="/img/rockhood/rockhood-property-brief-report.png?v=20615-28768" alt="Property Brief overview and initial risk findings" />
+            </div>
+            <div class="rh-report-collage__panel rh-report-collage__panel--middle">
+              <img src="/img/rockhood/rockhood-property-brief-report.png?v=20615-28768" alt="Property Brief market analysis and offer recommendations" />
+            </div>
+            <div class="rh-report-collage__panel rh-report-collage__panel--bottom">
+              <img src="/img/rockhood/rockhood-property-brief-report.png?v=20615-28768" alt="Property Brief action plan and summary of findings" />
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-section rh-section--soft" id="decision-1">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">Design judgment 01</p>
+        <div class="rh-section-heading__copy">
+          <h2>Conversation should not become the entire interface.</h2>
+          <p>
+            Chat is efficient for expressing intent. It is weak at showing spatial relationships, scanning many options,
+            or returning to work later. I treated conversation as the control layer—not the container for every result.
+          </p>
+        </div>
+      </div>
+
+      <figure class="rh-diagram-card" data-rh-reveal>
+        <div class="rh-diagram-card__visual">
+          <img src="/img/rockhood/Challenge 2.webp" alt="Diagram comparing structured browsing, conversational AI, and Rockhood's hybrid exploration model" />
+        </div>
+        <figcaption>The design direction combines the strengths of structured browsing and conversation instead of forcing either one to carry the whole experience.</figcaption>
+      </figure>
+
+      <div class="rh-screen-grid rh-screen-grid--two rh-screen-grid--plain" data-rh-reveal>
+        <figure class="rh-screen-card">
+          <div class="rh-screen-card__visual">
+            <img src="/img/rockhood/rockhood-hero-chat-map.png" alt="Conversation returning a structured property result" />
+          </div>
+          <figcaption>Conversation handles the changing request; the property card holds the stable evidence.</figcaption>
+        </figure>
+        <figure class="rh-screen-card">
+          <div class="rh-screen-card__visual">
+            <img src="/img/rockhood/rockhood-chat-detail.jpg" alt="Conversation alongside a full structured property detail view" />
+          </div>
+          <figcaption>A deeper detail view can open without losing the thread that led there.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-section" id="decision-2">
+    <div class="rh-section__inner">
+      <div class="rh-section-heading" data-rh-reveal>
+        <p class="rh-section-heading__index">Design judgment 02</p>
+        <div class="rh-section-heading__copy">
+          <h2>Chat and map can take turns leading the exploration.</h2>
+          <p>
+            In chat-led mode, conversation stays on the left while the map responds on the right. In map-led mode, the
+            map expands to fill the screen and chat becomes a floating layer in the lower-left corner. Both modes keep
+            the same property and spatial context, so users can shift focus without starting over.
+          </p>
+        </div>
+      </div>
+
+      <div class="rh-screen-grid rh-screen-grid--two rh-screen-grid--plain" data-rh-reveal>
+        <figure class="rh-screen-card">
+          <div class="rh-screen-card__visual">
+            <img src="/img/rockhood/rockhood-map-property.png" alt="Property details and a selected home sharing the same map context" />
+          </div>
+          <figcaption>Chat-led exploration keeps the conversation primary while the map responds alongside it.</figcaption>
+        </figure>
+        <figure class="rh-screen-card">
+          <div class="rh-screen-card__visual">
+            <img src="/img/rockhood/rockhood-map-led-exploration.png" alt="Full-screen map-led exploration with chat floating in the lower-left corner" />
+          </div>
+          <figcaption>Map-led exploration makes the map immersive while keeping chat available as a floating layer.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-section rh-section--soft" id="outcome">
+    <div class="rh-section__inner rh-outcome rh-outcome--compact" data-rh-reveal>
+      <h2>Designed for real work, then shipped.</h2>
+      <div class="rh-outcome__copy">
+        <p>
+          The product first launched with Rockhood’s internal agent team. CMA and Property Brief were used in real work;
+          a first report could be generated in about a minute, then reviewed, adjusted, and shared with clients.
+        </p>
+        <p>
+          My contribution was designing the experience around that capability—defining where each workflow begins,
+          making automated work visible and editable, and organizing the result into a client-ready report.
+        </p>
+      </div>
+    </div>
+  </section>
+</RockhoodCaseShell>

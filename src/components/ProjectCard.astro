@@ -1,4 +1,6 @@
 ---
+import LivingWordMotion from './LivingWordMotion.astro';
+
 // A single tile in the home-page featured-work grid.
 // Every tile has a static cover. Some tiles enhance it with a muted video.
 export interface Props {
@@ -31,9 +33,21 @@ const {
 // matching hero image on the project page during navigation.
 const slugMatch = href.match(/^\/projects\/([^/]+)\/?$/);
 const slug = slugMatch ? slugMatch[1] : null;
+const usesFramedCover = slug === 'rockhood-web';
+const usesBowerbirdCover = slug === 'bowerbird-mobile';
+const usesLivingMotion = slug === 'rockhood-living';
 ---
 
-<article class:list={['home-project-card', `home-project-card--${variant}`, { 'home-project-card--wide': wide }]}>
+<article class:list={[
+  'home-project-card',
+  `home-project-card--${variant}`,
+  {
+    'home-project-card--wide': wide,
+    'home-project-card--framed': usesFramedCover,
+    'home-project-card--bowerbird': usesBowerbirdCover,
+    'home-project-card--living-motion': usesLivingMotion,
+  },
+]}> 
   <a href={href} class="home-project-link">
     <figure class="project-figure">
       {/* Fixed 16:9 box. Static covers and optional videos fill via
@@ -58,6 +72,30 @@ const slug = slugMatch ? slugMatch[1] : null;
               autoplay muted loop playsinline preload="metadata" aria-hidden="true"
             ></video>
           </>
+        ) : usesFramedCover ? (
+          <span class="project-cover-frame" aria-hidden="true">
+            <img
+              class="project-image"
+              src={cover}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              transition:name={`cover-${slug}`}
+            />
+          </span>
+        ) : usesBowerbirdCover ? (
+          <div class="project-bowerbird-cover" aria-label={alt ?? `${title} project cover`} role="img">
+            <img class="project-bowerbird-screen project-bowerbird-screen--list" src="/img/rockhood/bowerbird/light-mode.png" alt="" loading="lazy" decoding="async" />
+            <img class="project-bowerbird-screen project-bowerbird-screen--map" src="/img/rockhood/bowerbird/context-bowerbird-map.png" alt="" loading="lazy" decoding="async" />
+            <img class="project-bowerbird-screen project-bowerbird-screen--home" src="/img/rockhood/bowerbird/Home-NewChat.png" alt="" loading="lazy" decoding="async" />
+            <img class="project-bowerbird-screen project-bowerbird-screen--compare" src="/img/rockhood/bowerbird/evidence-head-to-head.png" alt="" loading="lazy" decoding="async" />
+            <img class="project-bowerbird-screen project-bowerbird-screen--deep-dive" src="/img/rockhood/bowerbird/evidence-deep-dive.png" alt="" loading="lazy" decoding="async" />
+            <img class="project-bowerbird-icon" src="/img/rockhood/bowerbird/app-icon.png" alt="" loading="lazy" decoding="async" />
+          </div>
+        ) : usesLivingMotion ? (
+          <div class="project-living-motion">
+            <LivingWordMotion />
+          </div>
         ) : (
           <img
             class="project-image"
@@ -95,6 +133,96 @@ const slug = slugMatch ? slugMatch[1] : null;
   .home-project-card--selected .project-media { aspect-ratio: 16 / 10; }
   .home-project-card--selected.home-project-card--wide .project-media { aspect-ratio: 12 / 5; }
   .home-project-card--more .project-media { aspect-ratio: 4 / 3; }
+
+  .home-project-card--framed .project-media {
+    --project-frame-pad: clamp(1.15rem, 3.2vw, 3rem);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #e5e8ec;
+  }
+
+  .project-cover-frame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: calc(100% - (var(--project-frame-pad) * 2));
+    aspect-ratio: 1440 / 835;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    border-radius: clamp(0.55rem, 1.1vw, 0.95rem);
+    background: #fff;
+    box-shadow: 0 18px 48px rgba(20, 28, 40, 0.12);
+    transform: translate(-50%, -50%);
+  }
+
+  .project-cover-frame .project-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .home-project-card--bowerbird .project-media {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #e5e8ec;
+  }
+
+  .project-bowerbird-cover {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .project-bowerbird-screen,
+  .project-bowerbird-icon {
+    position: absolute;
+    display: block;
+    height: auto;
+  }
+
+  .project-bowerbird-screen {
+    top: -8%;
+    width: 18.5%;
+    border-radius: 0 0 clamp(0.7rem, 1.6vw, 1.35rem) clamp(0.7rem, 1.6vw, 1.35rem);
+    box-shadow: 0 10px 26px rgba(24, 39, 65, 0.08);
+  }
+
+  .project-bowerbird-screen--list { left: 4%; }
+  .project-bowerbird-screen--map { left: 24%; }
+  .project-bowerbird-screen--home { left: 41%; }
+  .project-bowerbird-screen--compare { left: 59%; }
+  .project-bowerbird-screen--deep-dive { left: 78%; }
+
+  .project-bowerbird-icon {
+    left: 43.5%;
+    bottom: 6.5%;
+    width: 13%;
+    filter: drop-shadow(0 14px 20px rgba(9, 91, 217, 0.18));
+  }
+
+  .home-project-card--living-motion .project-media {
+    border: 1px solid rgba(17, 26, 44, 0.08);
+    background: #ead9da;
+  }
+
+  .project-living-motion {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #111a2c;
+  }
+
+  .project-living-motion :global(.rh-living-wordmark-motion) {
+    --rh-living-motion-stage-h: 100%;
+    width: 100%;
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+  }
+
+  .project-living-motion :global(.rh-living-wordmark-motion svg) {
+    width: min(92%, 720px);
+  }
 
   .home-project-copy { padding: 1rem 0 0.25rem; }
 
@@ -144,6 +272,14 @@ const slug = slugMatch ? slugMatch[1] : null;
   .home-project-card--more .home-project-copy { padding-top: 0.8rem; }
   .home-project-card--more .home-project-heading h3 { font-size: 1rem; }
   .home-project-link:hover .project-image { transform: scale(1.025); }
+  .home-project-card--framed .home-project-link:hover .project-image { transform: scale(1.01); }
+  .home-project-card--living-motion .home-project-link:hover .project-living-motion :global(svg) {
+    transform: scale(1.015);
+  }
+
+  .project-living-motion :global(svg) {
+    transition: transform 0.4s ease;
+  }
 
   /* The real image remains underneath the video at all times. The video only
      becomes visible after playback has actually started, so a deferred,
@@ -166,6 +302,14 @@ const slug = slugMatch ? slugMatch[1] : null;
 
     .home-project-card--selected .project-media,
     .home-project-card--selected.home-project-card--wide .project-media { aspect-ratio: 16 / 10; }
+
+    .home-project-card--framed .project-media {
+      --project-frame-pad: clamp(0.7rem, 3.5vw, 1rem);
+    }
+
+    .project-living-motion :global(.rh-living-wordmark-motion) {
+      padding: 1rem;
+    }
 
     .home-project-card--selected .home-project-heading h3 { font-size: 1.3rem; }
 

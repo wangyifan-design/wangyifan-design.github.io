@@ -47,7 +47,6 @@ const menuSvgs: Record<string, string> = {
 const menuKeys: Record<string, string> = { identity: 'logofolio', 'three-d': 'characters' };
 
 const caseStudyPlacement: Record<string, { floor: PlayCategory; type: string }> = {
-  rockhood: { floor: 'digital', type: 'AI product design' },
   'book-design': { floor: 'books', type: 'editorial design' },
   heidegger: { floor: 'digital', type: 'AI art & design research' },
   livingjiagu: { floor: 'digital', type: 'interactive AI' },
@@ -83,6 +82,47 @@ featuredOverrides.forEach((override) => {
   floorProjects.push(caseStudy);
   caseStudiesByFloor.set(placement.floor, floorProjects);
 });
+
+const standaloneCaseStudies: PlayProject[] = [
+  {
+    title: 'Rockhood Web',
+    type: 'AI product design · B2B web',
+    year: '2025–2026',
+    href: '/projects/rockhood-web/',
+    caseStudy: true,
+    media: [{
+      src: '/img/rockhood/rockhood-home.png',
+      alt: 'Rockhood professional workspace with guided real estate workflows',
+    }],
+  },
+  {
+    title: 'Bowerbird',
+    type: 'AI product design · consumer mobile',
+    year: 2026,
+    href: '/projects/bowerbird-mobile/',
+    caseStudy: true,
+    media: [{
+      src: '/img/rockhood/bowerbird/work-cover.webp',
+      alt: 'Bowerbird mobile home search, map, recommendation, and comparison experiences',
+    }],
+  },
+  {
+    title: 'Rockhood Living',
+    type: 'brand & community experience',
+    year: 2026,
+    href: '/projects/rockhood-living/',
+    caseStudy: true,
+    media: [{
+      src: '/img/rockhood-living/site/living-hero.webp',
+      alt: 'Rockhood Living identity over a warmly lit home interior',
+    }],
+  },
+];
+
+caseStudiesByFloor.set('digital', [
+  ...standaloneCaseStudies,
+  ...(caseStudiesByFloor.get('digital') ?? []),
+]);
 
 const archiveOrder: PlayCategory[] = ['digital', 'posters', 'books', 'identity', 'illustration', 'three-d'];
 const archiveFloors = [...playFloors]
