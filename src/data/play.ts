@@ -18,7 +18,7 @@ export interface PlayProject {
   year?: string | number;
   href?: string;
   caseStudy?: boolean;
-  coverVariant?: 'rockhood-web' | 'bowerbird';
+  coverVariant?: 'rockhood-web';
 }
 
 export interface PlayFloor {
@@ -42,10 +42,14 @@ export const playFloors: PlayFloor[] = [
       { title: 'Chinese Stamp Designer — Chen Nan', type: 'editorial', media: [{ src: '/img/play/Chinese Stamp Designer - Chen Nana.jpg', alt: 'Chinese stamp designer editorial project' }] },
       { title: 'Chinese Animal Art', type: 'book', media: [{ src: '/img/play/zoobook.jpg', alt: 'Chinese Animal Art book' }] },
       {
-        title: 'Design Thinking & Methodology', type: 'book & identity', media: [
-          { src: '/img/play/designthinking.jpg', alt: 'Design Thinking and Methodology book' },
-          { src: '/img/play/dtm.jpg', alt: 'Design Thinking and Methodology identity' },
-        ]
+        title: 'Design Thinking & Methodology',
+        type: 'book',
+        media: [
+          { src: '/img/play/designthinking-cover.png', alt: 'Design Thinking and Methodology book cover' },
+          { src: '/img/play/designthinking-interior-01.png', alt: 'Design Thinking and Methodology interior spread featuring student visual work' },
+          { src: '/img/play/designthinking-interior-02.png', alt: 'Design Thinking and Methodology interior spread about Chinese design philosophy' },
+          { src: '/img/play/designthinking.jpg', alt: 'Design Thinking and Methodology interior spread' },
+        ],
       },
     ],
   },
@@ -56,6 +60,7 @@ export const playFloors: PlayFloor[] = [
     description: 'Symbols, typography and visual systems',
     signStyle: 'round',
     projects: [
+      { title: 'Design Thinking & Methodology', type: 'logo', media: [{ src: '/img/play/dtm.jpg', alt: 'Design Thinking and Methodology brain logo' }] },
       { title: 'Tsinghua Alumni Association of Greater New York', type: 'logo', media: [{ src: '/img/play/Tsinghua alumni association of greater new york.jpg', alt: 'Tsinghua alumni logo' }] },
       { title: 'Plant Atlas', type: 'identity', media: [{ src: '/img/play/plants.jpg', alt: 'Plant Atlas identity' }] },
       { title: 'Drama Festival', type: 'identity', media: [{ src: '/img/play/philosophy.gif', alt: 'Drama Festival identity' }] },

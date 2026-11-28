@@ -59,15 +59,6 @@ const densityClass =
                   <img src={media.src} alt="" loading="lazy" decoding="async" />
                 </span>
               </div>
-            ) : project.coverVariant === 'bowerbird' ? (
-              <div class="archive-cover-visual archive-cover-visual--bowerbird" role="img" aria-label={media.alt}>
-                <img class="archive-bowerbird-screen archive-bowerbird-screen--list" src="/img/rockhood/bowerbird/light-mode.png" alt="" loading="lazy" decoding="async" />
-                <img class="archive-bowerbird-screen archive-bowerbird-screen--map" src="/img/rockhood/bowerbird/context-bowerbird-map.png" alt="" loading="lazy" decoding="async" />
-                <img class="archive-bowerbird-screen archive-bowerbird-screen--home" src="/img/rockhood/bowerbird/Home-NewChat.png" alt="" loading="lazy" decoding="async" />
-                <img class="archive-bowerbird-screen archive-bowerbird-screen--compare" src="/img/rockhood/bowerbird/evidence-head-to-head.png" alt="" loading="lazy" decoding="async" />
-                <img class="archive-bowerbird-screen archive-bowerbird-screen--deep-dive" src="/img/rockhood/bowerbird/evidence-deep-dive.png" alt="" loading="lazy" decoding="async" />
-                <img class="archive-bowerbird-icon" src="/img/rockhood/bowerbird/app-icon.png" alt="" loading="lazy" decoding="async" />
-              </div>
             ) : isVideo ? (
               <video src={media.src} autoplay muted loop playsinline preload="metadata" aria-label={media.alt}></video>
             ) : (

@@ -34,7 +34,6 @@ const {
 const slugMatch = href.match(/^\/projects\/([^/]+)\/?$/);
 const slug = slugMatch ? slugMatch[1] : null;
 const usesFramedCover = slug === 'rockhood-web';
-const usesBowerbirdCover = slug === 'bowerbird-mobile';
 const usesLivingMotion = slug === 'rockhood-living';
 ---
 
@@ -44,7 +43,6 @@ const usesLivingMotion = slug === 'rockhood-living';
   {
     'home-project-card--wide': wide,
     'home-project-card--framed': usesFramedCover,
-    'home-project-card--bowerbird': usesBowerbirdCover,
     'home-project-card--living-motion': usesLivingMotion,
   },
 ]}> 
@@ -83,15 +81,6 @@ const usesLivingMotion = slug === 'rockhood-living';
               transition:name={`cover-${slug}`}
             />
           </span>
-        ) : usesBowerbirdCover ? (
-          <div class="project-bowerbird-cover" aria-label={alt ?? `${title} project cover`} role="img">
-            <img class="project-bowerbird-screen project-bowerbird-screen--list" src="/img/rockhood/bowerbird/light-mode.png" alt="" loading="lazy" decoding="async" />
-            <img class="project-bowerbird-screen project-bowerbird-screen--map" src="/img/rockhood/bowerbird/context-bowerbird-map.png" alt="" loading="lazy" decoding="async" />
-            <img class="project-bowerbird-screen project-bowerbird-screen--home" src="/img/rockhood/bowerbird/Home-NewChat.png" alt="" loading="lazy" decoding="async" />
-            <img class="project-bowerbird-screen project-bowerbird-screen--compare" src="/img/rockhood/bowerbird/evidence-head-to-head.png" alt="" loading="lazy" decoding="async" />
-            <img class="project-bowerbird-screen project-bowerbird-screen--deep-dive" src="/img/rockhood/bowerbird/evidence-deep-dive.png" alt="" loading="lazy" decoding="async" />
-            <img class="project-bowerbird-icon" src="/img/rockhood/bowerbird/app-icon.png" alt="" loading="lazy" decoding="async" />
-          </div>
         ) : usesLivingMotion ? (
           <div class="project-living-motion">
             <LivingWordMotion />
@@ -160,44 +149,6 @@ const usesLivingMotion = slug === 'rockhood-living';
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-
-  .home-project-card--bowerbird .project-media {
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    background: #e5e8ec;
-  }
-
-  .project-bowerbird-cover {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-  }
-
-  .project-bowerbird-screen,
-  .project-bowerbird-icon {
-    position: absolute;
-    display: block;
-    height: auto;
-  }
-
-  .project-bowerbird-screen {
-    top: -8%;
-    width: 18.5%;
-    border-radius: 0 0 clamp(0.7rem, 1.6vw, 1.35rem) clamp(0.7rem, 1.6vw, 1.35rem);
-    box-shadow: 0 10px 26px rgba(24, 39, 65, 0.08);
-  }
-
-  .project-bowerbird-screen--list { left: 4%; }
-  .project-bowerbird-screen--map { left: 24%; }
-  .project-bowerbird-screen--home { left: 41%; }
-  .project-bowerbird-screen--compare { left: 59%; }
-  .project-bowerbird-screen--deep-dive { left: 78%; }
-
-  .project-bowerbird-icon {
-    left: 43.5%;
-    bottom: 6.5%;
-    width: 13%;
-    filter: drop-shadow(0 14px 20px rgba(9, 91, 217, 0.18));
   }
 
   .home-project-card--living-motion .project-media {
