@@ -18,6 +18,7 @@ export interface PlayProject {
   year?: string | number;
   href?: string;
   caseStudy?: boolean;
+  coverVariant?: 'rockhood-web' | 'bowerbird';
 }
 
 export interface PlayFloor {

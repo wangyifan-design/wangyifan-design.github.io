@@ -52,7 +52,6 @@ const caseStudyPlacement: Record<string, { floor: PlayCategory; type: string }> 
   livingjiagu: { floor: 'digital', type: 'interactive AI' },
   virtualzoo: { floor: 'digital', type: 'UX/UI design' },
   redpacket: { floor: 'identity', type: 'packaging & typography' },
-  patapata: { floor: 'identity', type: 'visual identity' },
   poster: { floor: 'posters', type: 'typography' },
   ram: { floor: 'three-d', type: 'character design' },
   bird: { floor: 'digital', type: 'digital cultural experience' },
@@ -90,6 +89,7 @@ const standaloneCaseStudies: PlayProject[] = [
     year: '2025–2026',
     href: '/projects/rockhood-web/',
     caseStudy: true,
+    coverVariant: 'rockhood-web',
     media: [{
       src: '/img/rockhood/rockhood-home.png',
       alt: 'Rockhood professional workspace with guided real estate workflows',
@@ -101,6 +101,7 @@ const standaloneCaseStudies: PlayProject[] = [
     year: 2026,
     href: '/projects/bowerbird-mobile/',
     caseStudy: true,
+    coverVariant: 'bowerbird',
     media: [{
       src: '/img/rockhood/bowerbird/work-cover.webp',
       alt: 'Bowerbird mobile home search, map, recommendation, and comparison experiences',
@@ -130,7 +131,21 @@ const archiveFloors = [...playFloors]
   .map((floor, index) => ({
     ...floor,
     number: String(archiveOrder.length - index).padStart(2, '0'),
-    projects: [...(caseStudiesByFloor.get(floor.id) ?? []), ...floor.projects],
+    projects: [
+      ...(caseStudiesByFloor.get(floor.id) ?? []),
+      ...floor.projects.map((project) => (
+        floor.id === 'identity' && project.title === 'Drama Festival'
+          ? {
+              ...project,
+              title: 'Philosophy Drama Festival',
+              type: 'logo & visual identity',
+              year: 2024,
+              href: '/projects/patapata/',
+              caseStudy: true,
+            }
+          : project
+      )),
+    ],
   }));
 
 const breadcrumbJsonLd = `<script type="application/ld+json">${JSON.stringify({
